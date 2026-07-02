@@ -1,13 +1,12 @@
 #!/bin/bash
 
-opcoes=(
-"Configurar Internet"
-"Mostrar Configuração"
-"Restaurar Backup"
-"Sair"
-)
 
-selecionado=0
+
+lista() {
+
+local opcoes=("$@")
+
+local selecionado=0
 
 while true
 do
@@ -18,9 +17,9 @@ do
     for i in "${!opcoes[@]}"
     do
         if [ "$i" -eq "$selecionado" ]; then
-            echo "> ${opcoes[$i]}"
+            printf "> %s\n"  "${opcoes[$i]}"
         else
-            echo "  ${opcoes[$i]}"
+            printf " %s\n" "${opcoes[$i]}"
         fi
     done
 
@@ -47,5 +46,19 @@ do
 done
 
 echo "Você escolheu: ${opcoes[$selecionado]}"
+}
 
+opcoesMain=(
+"Configurar Internet" \
+"Mostrar Configuração" \
+"Restaurar Backup" \
+"Sair"
+)
+
+subopcoes=(
+"aga"
+"eli"
+"ka"
+)
+lista "${opcoesMain[@]}"
 echo "hello, world"
